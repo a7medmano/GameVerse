@@ -1,0 +1,14 @@
+# API
+api/bin/
+api/obj/
+api/*.db
+api/*.db-shm
+api/*.db-wal
+
+# Angular
+web/node_modules/
+web/dist/
+web/.angular/
+
+.vscode/
+.DS_Store
