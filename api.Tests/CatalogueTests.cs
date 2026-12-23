@@ -27,20 +27,27 @@ public sealed class CatalogueTests : IClassFixture<WebApplicationFactory<Program
         var body = await answer.Content.ReadFromJsonAsync<Dictionary<string, object>>();
         Assert.NotNull(body);
         Assert.True(body!.ContainsKey("games"));
-        Assert.True(body.ContainsKey("keyPresent"));
+        Assert.True(body.ContainsKey("catalogueKey"));
+        Assert.Contains((string)body["catalogueKey"].ToString()!, new[] { "set", "missing" });
     }
 
-    /// <summary>Protects the category list the navbar is built from: six entries, stable spelling.</summary>
+    /// <summary>
+    /// Protects the contract the navbar depends on: the endpoint serves the catalogue's whole
+    /// category list, and every category the navbar renders is in it. The navbar shows six of the
+    /// fifty, chosen by the client, so a count assertion here would be testing the wrong layer.
+    /// </summary>
     [Fact]
-    public async Task Categories_are_the_six_the_navbar_renders()
+    public async Task Categories_include_every_one_the_navbar_renders()
     {
         var categories = await _client.GetFromJsonAsync<Dictionary<string, string[]>>("/api/games/categories");
 
         Assert.NotNull(categories);
         Assert.True(categories!.TryGetValue("categories", out var list));
-        Assert.Equal(6, list!.Length);
-        Assert.Contains("mmorpg", list);
-        Assert.Contains("shooter", list);
+        Assert.NotNull(list);
+        foreach (var shown in new[] { "mmorpg", "shooter", "sailing", "permadeath", "superhero", "pixel" })
+        {
+            Assert.Contains(shown, list!);
+        }
     }
 
     /// <summary>Protects the 404 contract: an unknown path is a problem+json document, not an empty body.</summary>
