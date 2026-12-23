@@ -1,4 +1,5 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { Game, GamesService } from '../games.service';
 
 const CATEGORIES = ['mmorpg', 'shooter', 'sailing', 'permadeath', 'superhero', 'pixel'];
@@ -138,9 +139,17 @@ export class GamesPage implements OnInit {
   readonly error = signal('');
 
   private readonly api = inject(GamesService);
+  private readonly route = inject(ActivatedRoute);
 
   ngOnInit(): void {
     void this.load(this.active());
+
+    // A link can point straight at one game: /?game=452 opens its details, which also means the
+    // panel can be checked without a click.
+    const requested = Number(this.route.snapshot.queryParamMap.get('game'));
+    if (Number.isInteger(requested) && requested > 0) {
+      void this.open({ id: requested } as Game);
+    }
   }
 
   choose(event: Event, category: string): void {
