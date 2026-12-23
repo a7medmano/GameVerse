@@ -1,3 +1,7 @@
+@use 'tokens' as t;
+
+// Moved out of public/css, where index.html loaded it verbatim: not compiled, not minified.
+
 /*
 * Prefixed by https://autoprefixer.github.io
 * PostCSS: v8.4.14,
@@ -21,10 +25,10 @@ h3 {
   font-family: "Nerko One", cursive;
 }
 .bg-game-dark {
-  background-color: #272b30;
+  background-color: t.$ink;
 }
 .bg-nav {
-  background-color: #3a497b !important;
+  background-color: t.$nav !important;
 }
 
 header img {
@@ -45,15 +49,15 @@ nav ul li {
   font-size: 0.7813rem;
 }
 .nav-link.active {
-  color: #0c89bb !important;
+  color: t.$accent !important;
 }
 
 .nav-link:hover {
-  color: #0c89bb !important;
+  color: t.$accent !important;
 }
 
 main .item {
-  border-color: #202328 !important;
+  border-color: t.$border !important;
   -webkit-filter: grayscale(70%);
   filter: grayscale(70%);
   cursor: pointer;
@@ -79,18 +83,18 @@ main .item h3 {
 }
 
 main footer {
-  border-top: #202328 0.125rem solid;
+  border-top: t.$border 0.125rem solid;
 }
 
 main .item span {
   padding: 0.125rem 0.3125rem;
-  background-color: #0d6efd;
+  background-color: t.$accent;
   border-radius: 0.3125rem;
   font-size: 0.75rem;
   font-weight: 700;
 }
 main .item footer span {
-  background-color: #32383e;
+  background-color: t.$chip;
   font-size: 0.625rem;
 }
 
@@ -98,7 +102,7 @@ section.bg-details-dark i {
   cursor: pointer;
 }
 .bg-details-dark {
-  background-color: #27282b;
+  background-color: t.$panel;
 }
 
 section.bg-details-dark span {

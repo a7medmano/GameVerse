@@ -1,0 +1,12 @@
+// GameVerse's palette, read from its own stylesheet. The previous token block in styles.scss held
+// Smart-Login's colours (#24353f, #17a2b8) - copied between projects and never true here.
+$ink: #272b30; // the page
+$panel: #27282b; // the details panel
+$nav: #3a497b; // the navigation
+$accent: #0c89bb; // links, active state
+$border: #202328; // card borders and the card footer rule
+$chip: #32383e; // the small footer chips
+$paper: #fff;
+
+$font-body: "Comic Neue", cursive;
+$font-display: "Nerko One", cursive;
