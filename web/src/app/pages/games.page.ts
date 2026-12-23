@@ -63,7 +63,7 @@ const CATEGORIES = ['mmorpg', 'shooter', 'sailing', 'permadeath', 'superhero', '
               <p class="text-light text-center">{{ error() }}</p>
             }
             <div class="row g-4">
-              @for (game of games(); track game.id) {
+              @for (game of visible(); track game.id) {
                 <div class="col-md-6 col-lg-4 col-xl-3">
                   <div
                     class="item border border-2 text-light rounded-2 p-0 d-flex flex-column justify-content-between"
@@ -88,6 +88,13 @@ const CATEGORIES = ['mmorpg', 'shooter', 'sailing', 'permadeath', 'superhero', '
                 </div>
               }
             </div>
+            @if (visible().length < games().length) {
+              <div class="load-more">
+                <button type="button" class="btn btn-outline-warning text-light" (click)="loadMore()">
+                  Load more games ({{ visible().length }} of {{ games().length }})
+                </button>
+              </div>
+            }
           </div>
         </div>
       </main>
@@ -96,9 +103,10 @@ const CATEGORIES = ['mmorpg', 'shooter', 'sailing', 'permadeath', 'superhero', '
     <section id="sectionDetails" class="bg-details-dark vh-100" [class.d-none]="!selected()">
       <div class="container">
         @if (selected(); as game) {
-          <div class="d-flex justify-content-between text-light py-5">
-            <h5 class="navbar-brand">Details Game</h5>
-            <i class="fa fa-xmark" role="button" tabindex="0" (click)="close()" (keyup.enter)="close()"></i>
+          <div class="details-bar d-flex justify-content-between align-items-center text-light">
+            <h5 class="navbar-brand mb-0">Details Game</h5>
+            <i class="fa fa-xmark" role="button" tabindex="0" aria-label="Close details"
+               (click)="close()" (keyup.enter)="close()"></i>
           </div>
           <div class="row justify-content-between">
             <div class="col-md-4">
@@ -122,6 +130,9 @@ export class GamesPage implements OnInit {
   readonly categories = CATEGORIES;
   readonly active = signal('mmorpg');
   readonly games = signal<Game[]>([]);
+  /** One page of the grid. The catalogue can be hundreds of games; a phone should not scroll them all. */
+  readonly pageSize = 24;
+  readonly shown = signal(24);
   readonly selected = signal<Game | null>(null);
   readonly loading = signal(true);
   readonly error = signal('');
@@ -153,9 +164,20 @@ export class GamesPage implements OnInit {
     this.selected.set(null);
   }
 
+  /** The games currently on screen: the first `shown` of the category. */
+  visible(): Game[] {
+    return this.games().slice(0, this.shown());
+  }
+
+  loadMore(): void {
+    this.shown.update((n) => n + this.pageSize);
+  }
+
   private async load(category: string): Promise<void> {
     this.loading.set(true);
     this.error.set('');
+    // A new category starts from the first page again.
+    this.shown.set(this.pageSize);
     try {
       this.games.set(await this.api.load(category));
     } catch {

@@ -20,3 +20,35 @@ button:disabled {
 a {
   cursor: pointer;
 }
+
+// The details panel on a phone. It was a fixed 100vh box: the description overflowed past it and
+// painted onto the page's own background, which is what read as "dimmed grey text" below the first
+// screen, and the only way back was to scroll to the bottom to find the close mark. The panel now
+// grows with its content, keeps its own background behind all of it, and the close control stays at
+// the top of the screen.
+.bg-details-dark {
+  min-height: 100vh;
+  height: auto;
+}
+
+.bg-details-dark .details-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background-color: #27282b;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.bg-details-dark i.fa-xmark {
+  font-size: 1.5rem;
+  padding: 0.5rem 0.75rem;
+  line-height: 1;
+}
+
+// Load more: the grid is long, and a phone should not scroll through seventy screens of it.
+.load-more {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 0 3rem;
+}
