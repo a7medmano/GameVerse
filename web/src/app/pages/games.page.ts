@@ -8,13 +8,14 @@ const CATEGORIES = ['mmorpg', 'shooter', 'sailing', 'permadeath', 'superhero', '
   template: `
     @if (loading()) {
       <section
+        id="sectionReload"
         class="position-absolute top-0 bottom-0 start-0 end-0 z-3 d-flex justify-content-center align-items-center"
       >
         <i class="fa-solid fa-circle-notch fa-spin"></i>
       </section>
     }
 
-    <section class="bg-game-dark" [class.d-none]="selected()">
+    <section id="sectionGames" class="bg-game-dark" [class.d-none]="selected()">
       <header>
         <img src="image/wraper.png" alt="bg-gamer" class="w-100" />
       </header>
@@ -92,7 +93,7 @@ const CATEGORIES = ['mmorpg', 'shooter', 'sailing', 'permadeath', 'superhero', '
       </main>
     </section>
 
-    <section class="bg-details-dark vh-100" [class.d-none]="!selected()">
+    <section id="sectionDetails" class="bg-details-dark vh-100" [class.d-none]="!selected()">
       <div class="container">
         @if (selected(); as game) {
           <div class="d-flex justify-content-between text-light py-5">
