@@ -26,9 +26,12 @@ export class GamesService {
 
   constructor(private readonly http: HttpClient) {}
 
-  async load(category: string): Promise<Game[]> {
+  async load(category: string, query = ''): Promise<Game[]> {
+    const params = new URLSearchParams();
+    if (category) params.set('category', category);
+    if (query) params.set('q', query);
     const answer = await firstValueFrom(
-      this.http.get<{ count: number; games: Game[] }>(`${this.base}?category=${encodeURIComponent(category)}`),
+      this.http.get<{ count: number; games: Game[] }>(`${this.base}?${params.toString()}`),
     );
     return answer.games;
   }
