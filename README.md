@@ -1,14 +1,8 @@
 # GameVerse
 
-This branch holds the original static GameVerse page: HTML, CSS, Bootstrap and vanilla JavaScript, with the game catalogue fetched straight from the browser.
-
-The current version is an Angular 22 app with its own ASP.NET Core 11 API, which holds the game key on the server and keeps the catalogue in a table:
+The current version of this project is the Angular app with its ASP.NET Core 11 API, on the `angular-api` branch:
 
 - App: https://gameverse-ng.onrender.com
 - Code: https://github.com/a7medmano/GameVerse/tree/angular-api
 
-## Run this branch
-
-Open `index.html`, or serve the folder (`python3 -m http.server`) and open it in a browser. The page reads the catalogue from the game API directly, so it needs its own key in the page's script to show data.
-
-No tests on this branch; it is kept for reference.
+The original static page that used to live on this branch has been removed: it carried the RapidAPI key in `js/home.js` and `js/details.js`, in a public repository. The key remains in this repository's history, so it is treated as public until it is revoked at the provider.
