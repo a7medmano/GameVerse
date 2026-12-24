@@ -15,6 +15,23 @@ public static class GameEndpoints
 
         group.MapGet("/", async (string? category, string? q, AppDbContext db, Catalogue catalogue, CancellationToken ct) =>
         {
+            // The query string is the only thing a caller controls here, so it is checked before it
+            // costs anything. The catalogue sync used to run first on every request; it now runs only
+            // for a request that is going to be answered, which is the difference between a slow site
+            // and a dead one on a free instance.
+            if (q is not null && (q.Length > 80 || q.Any(char.IsControl)))
+                return Results.Problem(
+                    title: "Bad request",
+                    detail: "A search is at most 80 characters and cannot contain control characters.",
+                    statusCode: StatusCodes.Status400BadRequest);
+
+            if (!string.IsNullOrWhiteSpace(category)
+                && !Categories.Contains(category, StringComparer.OrdinalIgnoreCase))
+                return Results.Problem(
+                    title: "Bad request",
+                    detail: $"Unknown category '{category}'. The known ones are at /api/games/categories.",
+                    statusCode: StatusCodes.Status400BadRequest);
+
             await catalogue.SyncIfStaleAsync(ct);
 
             var query = db.Games.AsNoTracking().AsQueryable();
